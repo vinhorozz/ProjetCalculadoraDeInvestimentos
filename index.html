@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de Investimentos</title>
+    <script type="module" crossorigin src="/ProjetCalculadoraDeInvestimentos/assets/index-BYiJkuEo.js"></script>
+    <link rel="stylesheet" crossorigin href="/ProjetCalculadoraDeInvestimentos/assets/index-C4Ei2vLE.css">
+  </head>
+  <body class="bg-blue-100 grid grid-cols-3 grid-rows-2 h-[100dvh] ">
+
+    <aside class="bg-linear-to-tr from-blue-500 to-indigo-600  row-span-2 flex flex-col justify-between py-2 px-2 shadow-xl/100">
+       <h1 class="xl:text-3xl font-bold text-white text-shadow-lg mx-auto pt-3 px-auto">Calculadora de Investimentos</h1>   
+
+      <form id="formInvestment" class="w-full">
+        <div name="infoBlock" class="flex flex-col px-3 mt-2 h-[5.5rem]">
+          <label class="font-semibold text-white" for="startingAmount">Investimento inicial</label>
+        <div class="flex w-full shadow-xl/30 ">
+          <input class="h-10 bg-blue-200 w-1/6 rounded-l-md text-center inset-shadow-sm inset-shadow-indigo-500/50 " type="text" value="R$" disabled/>
+  <input class="h-10 bg-blue-300 w-5/6 rounded-r-md start-0 text-center inset-shadow-sm inset-shadow-indigo-500 " step="1000" min="0" type="text" id="startingAmount" name="startingAmount" placeholder="0,00" required />          
+        </div>
+        </div>
+        <div name="infoBlock" class="flex flex-col px-3 mt-2 h-[5.5rem]">
+          <label class="font-semibold text-white" for="additionalIncomes">Aportes adicionais</label>
+        <div class="flex w-full shadow-xl/30">
+          <input class="h-10 bg-blue-200 w-1/6 rounded-l-md text-center inset-shadow-sm inset-shadow-indigo-500/50" type="text" value="R$" disabled/>
+          <input class="h-10 bg-blue-300 w-5/6 rounded-r-md text-center inset-shadow-sm inset-shadow-indigo-500 " min="0" step="1000" type="text" id="additionalIncomes" name="additionalIncomes" placeholder="0,00" />          
+        </div>
+        </div>
+        <div name="infoBlock" class="flex flex-col px-3 mt-2 h-[5.5rem]">
+          <label class="font-semibold text-white" for="period">Prazo</label>
+        <div class="flex w-full shadow-xl/30 ">          
+          <input class="h-10 bg-blue-300 w-4/6 rounded-l-md text-center inset-shadow-sm inset-shadow-indigo-500 " min="0" type="text" id="period" name="period" placeholder="0" required />
+          <select id="evaluatePeriod" class="text-center bg-blue-400 w-2/6 rounded-r-md font-semibold inset-shadow-sm inset-shadow-indigo-500 hover:bg-blue-900 hover:text-white">
+            <option  value="monthly">meses</option>
+            <option value="yearly">anos</option>
+          </select>
+        </div>
+        </div>
+        
+        <div name="infoBlock" class="flex flex-col px-3 mt-2 h-[5.5rem]">
+          <label class="font-semibold text-white" for="interestRates">Rentabilidade</label>
+        <div class="flex w-full shadow-xl/30 ">
+          <input class="h-10 bg-blue-300 w-3/6 rounded-l-md text-center inset-shadow-sm inset-shadow-indigo-500 " min="0" type="text" id="interestRates" name="interestRates" placeholder="0,00"  required />
+          <input class="h-10 bg-blue-200 w-1/6 text-center inset-shadow-sm inset-shadow-indigo-500/50" type="text" value="%" disabled/>          
+          <select id="ratePeriod" class="text-center bg-blue-400 w-2/6 rounded-r-md font-semibold inset-shadow-sm inset-shadow-indigo-500 hover:bg-blue-900 hover:text-white">
+            <option value="monthly">mensal</option>
+            <option value="yearly">anual</option>
+          </select>
+        </div>
+        </div>
+
+        <div name="infoBlock" class="flex flex-col px-3 mt-2">
+          <label class="font-semibold text-white" for="fees">Impostos sobre lucro</label>
+        <div class="flex w-full shadow-xl/30">          
+            <select id="fees" required class="text-center bg-blue-400 w-5/6 rounded-l-md font-normal inset-shadow-sm inset-shadow-indigo-500 hover:bg-blue-900 hover:text-white" >
+              <option  value="0,00">0,00</option>
+              <option  value="15">15,00</option>              
+              <option  value="17.5">17,50</option>
+              <option  value="20">20,00</option>
+              <option  value="22.5">22,50</option>
+              
+            </select>                    
+          <input class="h-10 bg-blue-200 w-1/6 rounded-r-md text-center inset-shadow-sm inset-shadow-indigo-500/50" type="text" value="%" disabled/>
+        </div>
+        </div>
+      </form>
+      <div class="switch-container hidden">
+        <label for="toggleSwitch" class="bg-blue-300 cursor-pointer relative rounded-full w-20 h-15 ml-3 px-5">
+          <input type="checkbox" id="toggleSwitch" class="sr-only peer">
+          <span class="w-2/6 h-4/6 bg-blue-700 absolute rounded-full left-1 top-1 peer-checked:bg-indigo-700 peer-checked:left-5 transition-all duration-500"></span>
+        </label>
+      </div>
+      <div class="flex w-full flex-col gap-1">
+        <button id="calculate_returns" form="formInvestment" class="text-white h-10 bg-indigo-700 shadow-xl/30 mb-3 mx-3 px-2 rounded-sm hover:bg-blue-900 font-medium ">Calcular</button>
+        <button id="clearForm" class="text-white h-10 bg-blue-500 shadow-xl/30 mb-3 mx-3 px-2 rounded-sm hover:bg-blue-900 font-medium  ">Limpar</button>
+      </div>                
+    </div>
+      </div>
+
+    </aside>
+   <main id="main"  class="row-span-2 col-span-2 relative hidden">
+      <button id="slide-arrow-preview" class="absolute top-0 bottom-0 left-0 text-5xl cursor-pointer bg-slate-10 opacity-15 w-8 hover:opacity-100 ">&#8249;</button>
+      <button id="slide-arrow-next" class="absolute top-0 bottom-0 right-0 text-5xl  cursor-pointer bg-slate-10 opacity-15 w-8 hover:opacity-100 focus:opacity-100"> &#8250;</button>
+      <div id="carousel" class = "h-full w-full flex overflow-x-auto scroll-smooth">
+        <section id="charts-container" class=" basis-full shrink-0 full h-full place-content-between gap-2">          
+          <div class="h-[36%] flex flex-col items-center pb-1 mb-1 " >
+            <p class="xl:text-3xl font-semibold text-blue-700 max-xl:auto">Resultado</p>
+            <canvas id="shareAmountChart" class="w-full h-full xl:pl-25 md:pl-10 sm:pl-5"></canvas>           
+          </div>
+
+          <div class="h-[56%] flex flex-col items-center pb-10 mb-5">
+            <p class="xl:text-3xl font-semibold text-blue-700 pt-5">Progressão</p>
+            <canvas id="growthAmountChart" class="w-full h-full m-2 "></canvas>
+          </div>
+        </section>
+
+        <section id="table-container" class="basis-full shrink-0  h-full overflow-y-auto">
+          <div class="h-full flex flex-col items-center pb-10 mb-5" >
+          <p class="text-2xl font-semibold text-blue-700 pt-5 text-center">Resultados Mensais</p>
+          <table id="results-table" class="w-full max-h-full border-0 border-separate px-5">            
+          </table>
+          </div>
+        </section>
+      </div>
+        
+    </main>
+
+  </body>
+</html>
